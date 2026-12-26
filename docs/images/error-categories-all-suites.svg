@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="326" viewBox="0 0 820 326">
+<style>text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;}</style>
+<rect width="820" height="326" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="24" y="34" font-size="16" font-weight="700" fill="#0f172a">Error categories by suite (% of runs, n = 260)</text>
+<text x="24" y="54" font-size="11.5" fill="#475569">Of 87 classified errors, 82 (94.3%) are execution errors. 3 MiniMax timeouts are unclassified.</text>
+<rect x="244" y="70" width="11" height="11" rx="2" fill="#0f5132"/>
+<text x="259" y="80" font-size="10.5" fill="#334155">No error (170)</text>
+<rect x="358.8" y="70" width="11" height="11" rx="2" fill="#b45309"/>
+<text x="373.8" y="80" font-size="10.5" fill="#334155">Execution (82)</text>
+<rect x="473.6" y="70" width="11" height="11" rx="2" fill="#b91c1c"/>
+<text x="488.6" y="80" font-size="10.5" fill="#334155">Comprehension (2)</text>
+<rect x="607.0" y="70" width="11" height="11" rx="2" fill="#475569"/>
+<text x="622.0" y="80" font-size="10.5" fill="#334155">Resource (3)</text>
+<rect x="709.4" y="70" width="11" height="11" rx="2" fill="#1e293b"/>
+<text x="724.4" y="80" font-size="10.5" fill="#334155">Timeout (3)</text>
+<text x="230" y="117.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">playwright-mcp (n=50)</text>
+<rect x="244.00" y="100" width="460.32" height="26" fill="#0f5132"/>
+<text x="474.16" y="117.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">84.0%</text>
+<rect x="704.32" y="100" width="76.72" height="26" fill="#b45309"/>
+<text x="742.68" y="117.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">14.0%</text>
+<rect x="781.04" y="100" width="10.96" height="26" fill="#b91c1c"/>
+<text x="230" y="152.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">agent-browser (n=50)</text>
+<rect x="244.00" y="135" width="361.68" height="26" fill="#0f5132"/>
+<text x="424.84" y="152.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">66.0%</text>
+<rect x="605.68" y="135" width="164.40" height="26" fill="#b45309"/>
+<text x="687.88" y="152.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">30.0%</text>
+<rect x="770.08" y="135" width="10.96" height="26" fill="#b91c1c"/>
+<rect x="781.04" y="135" width="10.96" height="26" fill="#475569"/>
+<text x="230" y="187.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">pinchtab (n=50)</text>
+<rect x="244.00" y="170" width="350.72" height="26" fill="#0f5132"/>
+<text x="419.36" y="187.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">64.0%</text>
+<rect x="594.72" y="170" width="197.28" height="26" fill="#b45309"/>
+<text x="693.36" y="187.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">36.0%</text>
+<text x="230" y="222.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">file-management-skills (n=70)</text>
+<rect x="244.00" y="205" width="328.80" height="26" fill="#0f5132"/>
+<text x="408.40" y="222.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">60.0%</text>
+<rect x="572.80" y="205" width="187.89" height="26" fill="#b45309"/>
+<text x="666.74" y="222.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">34.3%</text>
+<rect x="760.69" y="205" width="7.83" height="26" fill="#475569"/>
+<rect x="768.51" y="205" width="23.49" height="26" fill="#1e293b"/>
+<text x="230" y="257.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a">google-workspace-gws-cli (n=40)</text>
+<rect x="244.00" y="240" width="287.70" height="26" fill="#0f5132"/>
+<text x="387.85" y="257.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">52.5%</text>
+<rect x="531.70" y="240" width="246.60" height="26" fill="#b45309"/>
+<text x="655.00" y="257.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">45.0%</text>
+<rect x="778.30" y="240" width="13.70" height="26" fill="#475569"/>
+<text x="244.0" y="286" text-anchor="middle" font-size="10" fill="#475569">0%</text>
+<text x="381.0" y="286" text-anchor="middle" font-size="10" fill="#475569">25%</text>
+<text x="518.0" y="286" text-anchor="middle" font-size="10" fill="#475569">50%</text>
+<text x="655.0" y="286" text-anchor="middle" font-size="10" fill="#475569">75%</text>
+<text x="792.0" y="286" text-anchor="middle" font-size="10" fill="#475569">100%</text>
+<text x="24" y="309" font-size="10.5" fill="#64748b">Source: eval/eval-results/*/summary.json. Navigation errors: 0. Total non-clean runs: 90 (3 unscored timeouts).</text>
+</svg>

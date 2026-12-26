@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="294" viewBox="0 0 820 294">
+<style>text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;}</style>
+<rect width="820" height="294" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="24" y="34" font-size="16" font-weight="700" fill="#0f172a">Skill trigger rate: default vs explicit AGENTS.md</text>
+<text x="24" y="54" font-size="11.5" fill="#475569">4 skills tested per model (25% increments). Mean default non-invocation: 45% (directionally consistent with Vercel 56%).</text>
+<circle cx="566" cy="30" r="5" fill="#64748b"/>
+<text x="577" y="34" font-size="11" fill="#334155">Default</text>
+<circle cx="640" cy="30" r="5" fill="#0f5132"/>
+<text x="651" y="34" font-size="11" fill="#334155">Explicit AGENTS.md</text>
+<line x1="152.0" y1="74" x2="152.0" y2="242" stroke="#e2e8f0" stroke-width="1"/>
+<text x="152.0" y="259" text-anchor="middle" font-size="10.5" fill="#475569">0%</text>
+<line x1="277.0" y1="74" x2="277.0" y2="242" stroke="#e2e8f0" stroke-width="1"/>
+<text x="277.0" y="259" text-anchor="middle" font-size="10.5" fill="#475569">25%</text>
+<line x1="402.0" y1="74" x2="402.0" y2="242" stroke="#e2e8f0" stroke-width="1"/>
+<text x="402.0" y="259" text-anchor="middle" font-size="10.5" fill="#475569">50%</text>
+<line x1="527.0" y1="74" x2="527.0" y2="242" stroke="#e2e8f0" stroke-width="1"/>
+<text x="527.0" y="259" text-anchor="middle" font-size="10.5" fill="#475569">75%</text>
+<line x1="652.0" y1="74" x2="652.0" y2="242" stroke="#e2e8f0" stroke-width="1"/>
+<text x="652.0" y="259" text-anchor="middle" font-size="10.5" fill="#475569">100%</text>
+<text x="136" y="96" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">Sonnet 4.6</text>
+<line x1="527.0" y1="92" x2="652.0" y2="92" stroke="#0f5132" stroke-width="3" stroke-opacity="0.32"/>
+<circle cx="527.0" cy="92" r="6" fill="#64748b"/>
+<circle cx="652.0" cy="92" r="6" fill="#0f5132"/>
+<text x="515.0" y="96" text-anchor="end" font-size="10.5" fill="#334155">75%</text>
+<text x="664.0" y="96" text-anchor="start" font-size="10.5" font-weight="700" fill="#0f5132">100% (+25 pts)</text>
+<text x="136" y="129" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">GPT-5.3</text>
+<line x1="402.0" y1="125" x2="652.0" y2="125" stroke="#0f5132" stroke-width="3" stroke-opacity="0.32"/>
+<circle cx="402.0" cy="125" r="6" fill="#64748b"/>
+<circle cx="652.0" cy="125" r="6" fill="#0f5132"/>
+<text x="390.0" y="129" text-anchor="end" font-size="10.5" fill="#334155">50%</text>
+<text x="664.0" y="129" text-anchor="start" font-size="10.5" font-weight="700" fill="#0f5132">100% (+50 pts)</text>
+<text x="136" y="162" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">MiniMax</text>
+<line x1="402.0" y1="158" x2="527.0" y2="158" stroke="#0f5132" stroke-width="3" stroke-opacity="0.32"/>
+<circle cx="402.0" cy="158" r="6" fill="#64748b"/>
+<circle cx="527.0" cy="158" r="6" fill="#0f5132"/>
+<text x="390.0" y="162" text-anchor="end" font-size="10.5" fill="#334155">50%</text>
+<text x="539.0" y="162" text-anchor="start" font-size="10.5" font-weight="700" fill="#0f5132">75% (+25 pts)</text>
+<text x="136" y="195" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">Grok Fast</text>
+<line x1="402.0" y1="191" x2="652.0" y2="191" stroke="#0f5132" stroke-width="3" stroke-opacity="0.32"/>
+<circle cx="402.0" cy="191" r="6" fill="#64748b"/>
+<circle cx="652.0" cy="191" r="6" fill="#0f5132"/>
+<text x="390.0" y="195" text-anchor="end" font-size="10.5" fill="#334155">50%</text>
+<text x="664.0" y="195" text-anchor="start" font-size="10.5" font-weight="700" fill="#0f5132">100% (+50 pts)</text>
+<text x="136" y="228" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">Gemini Flash</text>
+<line x1="402.0" y1="224" x2="652.0" y2="224" stroke="#0f5132" stroke-width="3" stroke-opacity="0.32"/>
+<circle cx="402.0" cy="224" r="6" fill="#64748b"/>
+<circle cx="652.0" cy="224" r="6" fill="#0f5132"/>
+<text x="390.0" y="228" text-anchor="end" font-size="10.5" fill="#334155">50%</text>
+<text x="664.0" y="228" text-anchor="start" font-size="10.5" font-weight="700" fill="#0f5132">100% (+50 pts)</text>
+<text x="24" y="280" font-size="10.5" fill="#64748b">Source: Table III, docs/project-report-and-paper.pdf (printed p. 44, PDF p. 54). Triggered = agent loaded SKILL.md during the run.</text>
+</svg>
