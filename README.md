@@ -118,7 +118,7 @@ Instructions resolve in three ordered layers: fixed system prompt, workspace `AG
 <details>
 <summary>Show one qualitative case study (OCR to Excel trace)</summary>
 
-Given a photo of a handwritten lab schedule, GPT-5.3-Codex in OpenCode ran `create_ocr_excel.py`, patched it, and wrote `outputs/ocr_practicals_data.xlsx`. Additional case studies and the full system diagram remain in [docs/project-report-and-paper.pdf](docs/project-report-and-paper.pdf).
+Given a photo of a handwritten lab schedule, GPT-5.3-Codex in OpenCode ran `create_ocr_excel.py`, patched it, and wrote `outputs/ocr_practicals_data.xlsx`. Additional case studies and the full system diagram remain in the [full report PDF on Google Drive](https://drive.google.com/file/d/1HtpnHIyJrlpf6g6nDsb6-eeaz6oTUntp/view?usp=sharing).
 
 ![OCR to Excel execution trace](docs/images/case-ocr-to-excel.png)
 
@@ -126,7 +126,7 @@ Given a photo of a handwritten lab schedule, GPT-5.3-Codex in OpenCode ran `crea
 
 ## Report and publication
 
-The full 66-page PDF is at [docs/project-report-and-paper.pdf](docs/project-report-and-paper.pdf):
+The full 66-page PDF is available on [Google Drive](https://drive.google.com/file/d/1HtpnHIyJrlpf6g6nDsb6-eeaz6oTUntp/view?usp=sharing) (repo copy: [docs/project-report-and-paper.pdf](docs/project-report-and-paper.pdf)):
 
 - B.E. project report, MCT's Rajiv Gandhi Institute of Technology, University of Mumbai (April 2026).
 - Conference paper presented at the International Conference on Artificial Intelligence (ICAI, pages 51 to 56): "Evaluation of Methodologies for Improving LLM Agents for General Tasks".
