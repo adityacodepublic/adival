@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="356" viewBox="0 0 820 356">
+<style>text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;}</style>
+<rect width="820" height="356" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="24" y="34" font-size="16" font-weight="700" fill="#0f172a">Pass rate across all 5 suites and 5 models (n = 260 runs)</text>
+<text x="24" y="54" font-size="11.5" fill="#475569">Single run per cell. Pass threshold: score 80 or above. Rows sorted by pooled pass rate (52 runs each).</text>
+<text x="196.0" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">playwright-mcp</text>
+<text x="196.0" y="86" text-anchor="middle" font-size="10" fill="#475569">n = 10 tasks</text>
+<text x="330.0" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">agent-browser</text>
+<text x="330.0" y="86" text-anchor="middle" font-size="10" fill="#475569">n = 10 tasks</text>
+<text x="464.0" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">pinchtab</text>
+<text x="464.0" y="86" text-anchor="middle" font-size="10" fill="#475569">n = 10 tasks</text>
+<text x="598.0" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">file-mgmt-skills</text>
+<text x="598.0" y="86" text-anchor="middle" font-size="10" fill="#475569">n = 14 tasks</text>
+<text x="732.0" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">gws-cli</text>
+<text x="732.0" y="86" text-anchor="middle" font-size="10" fill="#475569">n = 8 tasks</text>
+<text x="120" y="117.0" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">Sonnet 4.6</text>
+<rect x="132" y="92" width="128" height="42" rx="6" fill="#198754"/>
+<text x="196.0" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">80.0%</text>
+<text x="196.0" y="126" text-anchor="middle" font-size="10" fill="#ecfdf5">8/10</text>
+<rect x="266" y="92" width="128" height="42" rx="6" fill="#198754"/>
+<text x="330.0" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">70.0%</text>
+<text x="330.0" y="126" text-anchor="middle" font-size="10" fill="#ecfdf5">7/10</text>
+<rect x="400" y="92" width="128" height="42" rx="6" fill="#198754"/>
+<text x="464.0" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">80.0%</text>
+<text x="464.0" y="126" text-anchor="middle" font-size="10" fill="#ecfdf5">8/10</text>
+<rect x="534" y="92" width="128" height="42" rx="6" fill="#198754"/>
+<text x="598.0" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">71.4%</text>
+<text x="598.0" y="126" text-anchor="middle" font-size="10" fill="#ecfdf5">10/14</text>
+<rect x="668" y="92" width="128" height="42" rx="6" fill="#f1f5f9"/>
+<text x="732.0" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">37.5%</text>
+<text x="732.0" y="126" text-anchor="middle" font-size="10" fill="#475569">3/8</text>
+<text x="120" y="165.0" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">GPT-5.3</text>
+<rect x="132" y="140" width="128" height="42" rx="6" fill="#0f5132"/>
+<text x="196.0" y="159" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">90.0%</text>
+<text x="196.0" y="174" text-anchor="middle" font-size="10" fill="#d1fae5">9/10</text>
+<rect x="266" y="140" width="128" height="42" rx="6" fill="#198754"/>
+<text x="330.0" y="159" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">80.0%</text>
+<text x="330.0" y="174" text-anchor="middle" font-size="10" fill="#ecfdf5">8/10</text>
+<rect x="400" y="140" width="128" height="42" rx="6" fill="#d8e6e2"/>
+<text x="464.0" y="159" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">50.0%</text>
+<text x="464.0" y="174" text-anchor="middle" font-size="10" fill="#334155">5/10</text>
+<rect x="534" y="140" width="128" height="42" rx="6" fill="#a7d7c5"/>
+<text x="598.0" y="159" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">57.1%</text>
+<text x="598.0" y="174" text-anchor="middle" font-size="10" fill="#334155">8/14</text>
+<rect x="668" y="140" width="128" height="42" rx="6" fill="#d8e6e2"/>
+<text x="732.0" y="159" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">50.0%</text>
+<text x="732.0" y="174" text-anchor="middle" font-size="10" fill="#334155">4/8</text>
+<text x="120" y="213.0" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">MiniMax</text>
+<rect x="132" y="188" width="128" height="42" rx="6" fill="#0f5132"/>
+<text x="196.0" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">90.0%</text>
+<text x="196.0" y="222" text-anchor="middle" font-size="10" fill="#d1fae5">9/10</text>
+<rect x="266" y="188" width="128" height="42" rx="6" fill="#a7d7c5"/>
+<text x="330.0" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">60.0%</text>
+<text x="330.0" y="222" text-anchor="middle" font-size="10" fill="#334155">6/10</text>
+<rect x="400" y="188" width="128" height="42" rx="6" fill="#198754"/>
+<text x="464.0" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">70.0%</text>
+<text x="464.0" y="222" text-anchor="middle" font-size="10" fill="#ecfdf5">7/10</text>
+<rect x="534" y="188" width="128" height="42" rx="6" fill="#d8e6e2"/>
+<text x="598.0" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">42.9%</text>
+<text x="598.0" y="222" text-anchor="middle" font-size="10" fill="#334155">6/14</text>
+<rect x="668" y="188" width="128" height="42" rx="6" fill="#d8e6e2"/>
+<text x="732.0" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">50.0%</text>
+<text x="732.0" y="222" text-anchor="middle" font-size="10" fill="#334155">4/8</text>
+<text x="120" y="261.0" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">Grok Fast</text>
+<rect x="132" y="236" width="128" height="42" rx="6" fill="#a7d7c5"/>
+<text x="196.0" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">60.0%</text>
+<text x="196.0" y="270" text-anchor="middle" font-size="10" fill="#334155">6/10</text>
+<rect x="266" y="236" width="128" height="42" rx="6" fill="#a7d7c5"/>
+<text x="330.0" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">60.0%</text>
+<text x="330.0" y="270" text-anchor="middle" font-size="10" fill="#334155">6/10</text>
+<rect x="400" y="236" width="128" height="42" rx="6" fill="#a7d7c5"/>
+<text x="464.0" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">60.0%</text>
+<text x="464.0" y="270" text-anchor="middle" font-size="10" fill="#334155">6/10</text>
+<rect x="534" y="236" width="128" height="42" rx="6" fill="#a7d7c5"/>
+<text x="598.0" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">64.3%</text>
+<text x="598.0" y="270" text-anchor="middle" font-size="10" fill="#334155">9/14</text>
+<rect x="668" y="236" width="128" height="42" rx="6" fill="#d8e6e2"/>
+<text x="732.0" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">50.0%</text>
+<text x="732.0" y="270" text-anchor="middle" font-size="10" fill="#334155">4/8</text>
+<text x="120" y="309.0" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">Gemini Flash</text>
+<rect x="132" y="284" width="128" height="42" rx="6" fill="#0f5132"/>
+<text x="196.0" y="303" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">90.0%</text>
+<text x="196.0" y="318" text-anchor="middle" font-size="10" fill="#d1fae5">9/10</text>
+<rect x="266" y="284" width="128" height="42" rx="6" fill="#f1f5f9"/>
+<text x="330.0" y="303" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">30.0%</text>
+<text x="330.0" y="318" text-anchor="middle" font-size="10" fill="#475569">3/10</text>
+<rect x="400" y="284" width="128" height="42" rx="6" fill="#d8e6e2"/>
+<text x="464.0" y="303" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">50.0%</text>
+<text x="464.0" y="318" text-anchor="middle" font-size="10" fill="#334155">5/10</text>
+<rect x="534" y="284" width="128" height="42" rx="6" fill="#d8e6e2"/>
+<text x="598.0" y="303" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">50.0%</text>
+<text x="598.0" y="318" text-anchor="middle" font-size="10" fill="#334155">7/14</text>
+<rect x="668" y="284" width="128" height="42" rx="6" fill="#d8e6e2"/>
+<text x="732.0" y="303" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">50.0%</text>
+<text x="732.0" y="318" text-anchor="middle" font-size="10" fill="#334155">4/8</text>
+<text x="24" y="340" font-size="10.5" fill="#64748b">Source: eval/eval-results/*/summary.json. file-mgmt-skills = file-management-skills; gws-cli = google-workspace-gws-cli.</text>
+</svg>
