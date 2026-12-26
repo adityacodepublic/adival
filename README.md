@@ -150,7 +150,6 @@ The full 66-page PDF is available on [Google Drive](https://drive.google.com/fil
 │   ├── visualization/                 # Python chart scripts, CSV/XLSX tables, PNG/PDF plots
 │   ├── models.json
 │   └── run-eval.ts
-├── apps/                              # session-api v1 to v3, session-relay, vite-react
 ├── skills/                            # Google Workspace, persona, and recipe skills
 ├── .opencode/                         # MCP config, agents, commands, skills
 ├── mcp-memory-server.ts               # Stdio MCP server for file-system memory prototype
