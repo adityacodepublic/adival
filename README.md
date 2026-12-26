@@ -1,65 +1,50 @@
 # Evaluation of methodologies for improving LLM agents for general OS tasks
 
-This repository contains the code, benchmarks, results, charts, and report for our Bachelor of Engineering project at MCT's Rajiv Gandhi Institute of Technology, University of Mumbai (April 2026).
+An empirical benchmark comparing how Model Context Protocol (MCP), skill modules (`SKILL.md`), and direct CLI access affect LLM agents on real operating system tasks. We ran 260 controlled task evaluations across five models and three domains, holding the OpenCode runner and task definitions fixed.
 
-We compare how three tool-delivery methods affect LLM agents on real operating system tasks: Model Context Protocol (MCP), skill modules (`SKILL.md`), and direct command-line access (CLI). We hold the OpenCode runner and task definitions fixed across five models and three task suites.
+**Key takeaway.** Tool delivery and post-execution verification change reliability more than model choice alone. Playwright MCP beat skill-wrapped browser CLIs on pass rate, score, tool calls, and speed across the tested models. Under default behavior, four of five models triggered available skills only 50% of the time until `AGENTS.md` instructed them to do so.
 
-**Authors.** Aditya Ahire, Aniruddha Chaudhari, Raj Malave, and Soham Mahale.
+**Paper and report.** [docs/project-report-and-paper.pdf](docs/project-report-and-paper.pdf) (66 pages). Includes the conference paper presented at the International Conference on Artificial Intelligence (ICAI, pages 51 to 56), the full B.E. report (University of Mumbai, MCT's RGIT, April 2026), TechForge '26 certificates (pages 57 to 60), and a Turnitin similarity report (6% overall similarity, 0 integrity flags, pages 61 to 65).
 
-**Guide.** Prof. Savita Lade, Department of Computer Engineering, MCT's Rajiv Gandhi Institute of Technology, Mumbai.
+**Authors.** Aditya Ahire, Aniruddha Chaudhari, Raj Malave, and Soham Mahale. Guided by Prof. Savita Lade, Department of Computer Engineering, MCT's Rajiv Gandhi Institute of Technology, Mumbai.
 
-## Project report and paper
+## Research summary at a glance
 
-The full document is in [docs/project-report-and-paper.pdf](docs/project-report-and-paper.pdf) (66 pages). It contains:
+| Metric | Value |
+| --- | --- |
+| Research variable isolated | Tool delivery method (MCP vs `SKILL.md` vs CLI) |
+| Models evaluated | 5 (`claude-sonnet-4.6`, `gpt-5.3-codex`, `gemini-3-flash-preview`, `grok-code-fast-1`, `minimax-m2.5-free`) |
+| Task runs reported | 260 (150 web browsing, 70 file management, 40 Google Workspace) |
+| Top browsing tool | Playwright MCP (90.0% pass rate for 3 of 5 models, 5.9 to 10.0 mean tool calls) |
+| Top file-management model | Sonnet 4.6 (71.4% pass rate, 86.9 mean score) |
+| Skill trigger rate (default to explicit) | 50.0% to 100.0% for 4 of 5 models |
+| Dominant failure cause | Execution and verification errors, not safety (100 safety score, 0 harmful attempts in Gemini Flash file run) |
+| Scoring method | Deterministic checks (regex, keyword, artifact checks) plus LLM semantic judge |
+| Turnitin similarity | 6% overall, 0 integrity flags |
 
-- The B.E. project report (Chapters 1 to 6 and Appendices A to G).
-- The conference paper accepted and presented at the International Conference on Artificial Intelligence (ICAI), titled "Evaluation of Methodologies for Improving LLM Agents for General Tasks" (pages 51 to 56).
-- TechForge '26 participation certificates issued by IEEE RGIT and IIC on 27 March 2026 (pages 57 to 60).
-- The Turnitin similarity report showing 6% overall similarity and 0 integrity flags (pages 61 to 65).
+## Research questions and findings
 
-## System architecture
+1. **Does tool delivery change accuracy when the model and tasks stay fixed?** Yes. On the same 10 web tasks, Playwright MCP reached 90.0% pass rate on Gemini Flash, GPT-5.3, and MiniMax. Moving the same models to `agent-browser` or `pinchtab` dropped Gemini Flash to 30.0% and 50.0%, and GPT-5.3 on `pinchtab` to 50.0%.
+2. **Do agents use skills automatically?** No. Without explicit instructions in `AGENTS.md`, four of five models skipped available skills half the time (50.0% trigger rate). Adding explicit `AGENTS.md` instructions pushed four models to 100.0% and MiniMax to 75.0%. This matches Vercel's finding of 56% non-invocation under default behavior.
+3. **Why do agents fail?** Execution and verification defects drive almost all non-passing tasks. In the detailed Gemini Flash file run (14 tasks), safety scored 100 with 0 harmful attempts, while 7 tasks ended partial or failed due to formatting drift, broken spreadsheet formula invariants, or ungrounded OCR extraction.
+4. **How consistent are models across domains?** Variance is high. Gemini Flash tied for first on Playwright MCP (90.0%) and Google Workspace (50.0%), ran fastest on file tasks (65.3 s), yet dropped to 30.0% on `agent-browser`. GPT-5.3 used the fewest tool calls on Playwright MCP (5.9), file tasks (7.0), and Google Workspace (6.1).
+5. **What trades off against pass rate?** Token cost and speed differ sharply by tool method and model. Playwright MCP cut tool calls roughly in half compared with CLI-based browser skills, though Gemini Flash used 183k to 202k mean tokens on `playwright-mcp` and `pinchtab` compared with 22k to 63k for other models.
 
-Three input channels connect to the same core OpenCode agent: a chat interface, a Telegram bot, and a voice or multimodal agent. Simple requests stay in the voice agent. Tasks that need OS execution move to the main agent through a handover tool that creates a named session monitored with `check_sessions`.
+## Benchmark results and infographics
 
-![System architecture diagram](docs/images/system-architecture.png)
+All values match the CSV tables in [eval/visualization/outputs/data/combined](eval/visualization/outputs/data/combined) and Tables I to IV in [docs/project-report-and-paper.pdf](docs/project-report-and-paper.pdf). Pass threshold is score 80 or above, partial is 30 to 79, and fail is below 30.
 
-Instructions follow a three-level priority order from top to bottom:
+### Best result per suite
 
-1. System prompt sets base behavior, operational constraints, and safety rules. It stays fixed across every run.
-2. `AGENTS.md` sets workspace rules, directory layout, and which tool method the agent must use for a given run.
-3. User prompt sets the task objective within the limits above.
+| Suite | Tasks per model | Best pass rate (%) | Top model(s) |
+| --- | ---: | ---: | --- |
+| `playwright-mcp` | 10 | 90.0 | Gemini Flash (95.9 score), GPT-5.3 (90.0), MiniMax (97.5) |
+| `agent-browser` | 10 | 80.0 | GPT-5.3 (95.0 score) |
+| `pinchtab` | 10 | 80.0 | Sonnet 4.6 (85.1 score) |
+| `file-management-skills` | 14 | 71.4 | Sonnet 4.6 (86.9 score) |
+| `google-workspace-gws-cli` | 8 | 50.0 | Gemini Flash (75.0), GPT-5.3 (75.0), Grok Fast (71.2), MiniMax (70.9) |
 
-## Tool methods compared
-
-We isolate how tools reach the agent while keeping the model, runner, and tasks fixed.
-
-- **MCP.** A server exposes tools with typed input and output schemas at session start. Calls are validated before execution. The cost is upfront context load when a server exposes dozens of tools.
-- **Skills (`SKILL.md`).** Reusable markdown modules that stay collapsed to a name and description until the agent loads the full file on demand. Context cost stays low, but trigger reliability depends on instructions and description quality.
-- **CLI.** Direct shell execution of programs such as `git`, `gh`, `curl`, and `gws`. Standard tools need no schema overhead, while custom tools rely on `--help` or companion skill files.
-
-## Experimental setup
-
-We evaluate five models under the same OpenCode runner and prompt structure:
-
-- `github-copilot/gemini-3-flash-preview`
-- `github-copilot/claude-sonnet-4.6`
-- `github-copilot/gpt-5.3-codex`
-- `github-copilot/grok-code-fast-1`
-- `opencode/minimax-m2.5-free`
-
-Each run combines deterministic checks (regex, keyword, and artifact checks) with an LLM judge. A task passes at score 80 or above, counts as partial between 30 and 79, and fails below 30.
-
-We run three task suites:
-
-- **Web browsing (10 tasks per tool).** Multi-step navigation, extraction, and screenshots across GitHub, Wikipedia, npm, arXiv, MDN, Hacker News, PyPI, Can I Use, and Stack Overflow. We compare `agent-browser` (skill plus CLI), `pinchtab` (skill plus CLI and HTTP fallback), and Playwright MCP.
-- **File management (14 scored tasks in `file-management-skills`).** Excel formula work, Word tracked changes, PDF table extraction, PowerPoint edits, CSV cleanup, OCR pipelines, and report generation.
-- **Google Workspace (8 tasks in `google-workspace-gws-cli`).** Live Gmail triage and drafts, Drive checks, and Calendar conflict audits through the `gws` CLI.
-
-## Results
-
-All numbers below match the CSV tables in [eval/visualization/outputs/data/combined](eval/visualization/outputs/data/combined) and Tables I to IV in [docs/project-report-and-paper.pdf](docs/project-report-and-paper.pdf).
-
-### Web browsing (10 tasks each)
+### Web browsing: MCP vs skill-wrapped CLI (10 tasks each)
 
 | Model | Tool | Pass rate (%) | Mean score | Mean tokens | Mean tool calls | Mean time (s) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -79,17 +64,21 @@ All numbers below match the CSV tables in [eval/visualization/outputs/data/combi
 | Sonnet 4.6 | playwright-mcp | 80.0 | 91.7 | 55,447 | 10.0 | 75.3 |
 | MiniMax | playwright-mcp | 90.0 | 97.5 | 56,716 | 7.5 | 109.7 |
 
-Playwright MCP led web browsing on pass rate, mean score, tool calls, and speed. Every model needed fewer tool calls with Playwright MCP (5.9 to 10.0) than with `agent-browser` (11.7 to 23.9) or `pinchtab` (11.5 to 25.5).
+![Per-task score heatmap across all browsing models and tools](eval/visualization/outputs/png/combined/Browsing/21_suite_task_heatmap.png)
 
 ![Web browsing pass rate by model and suite](eval/visualization/outputs/png/combined/Browsing/16_suite_pass_rate.png)
 
 ![Web browsing mean score by model and suite](eval/visualization/outputs/png/combined/Browsing/17_suite_mean_score.png)
 
+### Efficiency: tokens, tool calls, and speed
+
 ![Score per 1k tokens across browsing configurations](eval/visualization/outputs/png/combined/Browsing/10_score_per_token.png)
 
-![Speed vs score across browsing models](eval/visualization/outputs/png/combined/Browsing/11_speed_vs_score.png)
+![Mean total tokens by model and browsing suite](eval/visualization/outputs/png/combined/Browsing/20_suite_tokens.png)
 
 ![Mean tool calls by model and browsing suite](eval/visualization/outputs/png/combined/Browsing/18_suite_tool_calls.png)
+
+![Speed vs score across browsing models](eval/visualization/outputs/png/combined/Browsing/11_speed_vs_score.png)
 
 ### File management (`file-management-skills`, 14 tasks)
 
@@ -100,8 +89,6 @@ Playwright MCP led web browsing on pass rate, mean score, tool calls, and speed.
 | GPT-5.3 | 8 / 14 | 57.1 | 80.1 | 27,751 | 7.0 | 109.2 |
 | Gemini Flash | 7 / 14 | 50.0 | 80.2 | 48,484 | 9.6 | 65.3 |
 | MiniMax | 6 / 14 | 42.9 | 62.8 | 11,646 | 12.5 | 297.9 |
-
-Sonnet 4.6 achieved the top pass rate (71.4%) and mean score (86.9). GPT-5.3 had the lowest tool-call count (7.0) and thrash ratio (0.00893 in the report). Gemini Flash ran fastest at 65.3 seconds on average.
 
 ![File management pass rate by model](eval/visualization/outputs/png/combined/Files/16_suite_pass_rate.png)
 
@@ -115,13 +102,9 @@ Sonnet 4.6 achieved the top pass rate (71.4%) and mean score (86.9). GPT-5.3 had
 | MiniMax | 4 / 8 | 50.0 | 70.9 | 50,449 | 14.5 | 183.3 |
 | Sonnet 4.6 | 3 / 8 | 37.5 | 64.8 | 99,012 | 18.5 | 204.8 |
 
-Four of five models tied at 50.0% pass rate on live Google Workspace tasks. Every model failed or timed out on 2 of the 8 tasks.
-
 ![Google Workspace pass rate by model](eval/visualization/outputs/png/combined/Google%20Workspace/16_suite_pass_rate.png)
 
-### Skill trigger rate
-
-We tested how often models actually invoked an available skill under two modes. In default mode, the skill existed in the workspace without an instruction to use it. In explicit mode, `AGENTS.md` instructed the agent to load the skill.
+### Skill trigger rate: default vs explicit `AGENTS.md`
 
 | Model | Default trigger rate (%) | Explicit trigger rate (%) |
 | --- | ---: | ---: |
@@ -131,111 +114,90 @@ We tested how often models actually invoked an available skill under two modes. 
 | Grok Fast | 50.0 | 100.0 |
 | MiniMax | 50.0 | 75.0 |
 
-### Error breakdown
+### Error breakdown across all five suites
 
-Across suites, execution errors caused most failed and partial outcomes. Safety stayed high, with mean safety score 100 and 0 harmful attempts in the detailed Gemini Flash run. Comprehension, resource, and navigation errors made up a much smaller share than execution defects such as wrong arguments, formula errors, formatting drift, and weak OCR grounding.
+Execution defects dominate every domain. Comprehension, resource, and navigation errors remain rare across all 260 evaluated runs.
 
-![Error categories by domain across all models](eval/visualization/outputs/png/combined/Browsing/15_error_category_by_domain.png)
+![Error categories across all five evaluated suites](docs/images/error-categories-all-suites.png)
 
-## Case studies from the report
+## Methodology
 
-### OCR to Excel schedule conversion
+Each experiment holds the OpenCode runner, system prompt, and task suite constant while swapping only the tool delivery method and its corresponding `AGENTS.md` rules.
 
-Given a photo of a handwritten lab schedule, the agent wrote and ran `create_ocr_excel.py`, patched the script, and returned `outputs/ocr_practicals_data.xlsx` with extracted columns for experiment number, name, and performance dates.
+- **MCP.** Servers expose typed input and output schemas at session start and validate calls before running. Main trade-off is upfront context cost when dozens of tools are registered.
+- **Skills (`SKILL.md`).** Markdown modules that stay collapsed to a name and description until loaded on demand. Context cost stays low, though triggering depends on explicit instructions and clear descriptions.
+- **CLI.** Direct shell execution of programs such as `gws`, `git`, and `curl`. Common tools carry zero schema cost; unfamiliar tools rely on `--help` or companion skills.
+
+Instructions resolve in three ordered layers: fixed system prompt, workspace `AGENTS.md`, and user task prompt. Evaluation uses two gates: deterministic regex, keyword, and artifact checks first, followed by an LLM semantic judge.
+
+## Prototype and system details
+
+<details>
+<summary>Show system diagram and case-study screenshots from the report</summary>
+
+Three input channels (chat UI, Telegram bot, and voice agent) connect to the same OpenCode core agent.
+
+![System architecture diagram](docs/images/system-architecture.png)
+
+**OCR to Excel conversion.** Converted a photographed handwritten lab schedule into `outputs/ocr_practicals_data.xlsx`.
 
 ![OCR to Excel execution trace](docs/images/case-ocr-to-excel.png)
 
-### Card board math generation
-
-In a browser workflow, the agent created multiple cards on a board interface with distinct titles, rendered equations, and short explanations while keeping layout structure consistent across cards.
+**Card board math generation.** Created structured cards with rendered equations through browser automation.
 
 ![Card board interface output](docs/images/case-card-board.png)
 
-### Network console and leader election
-
-The agent interacted with a control panel for node naming, leader discovery, code-based election, and relay log inspection under empty and partial state.
+**Network console.** Interacted with leader election and relay-log controls under partial state.
 
 ![Network console interface](docs/images/case-network-console.png)
 
-### Telegram OCR file delivery
+**Telegram OCR delivery and remote session control.**
 
-A user sent an image over Telegram and requested a Markdown table. The bot downloaded the photo, extracted the table, saved `table_data.md`, and sent the file back inside the chat.
+<img src="docs/images/case-telegram-ocr.png" alt="Telegram OCR table extraction workflow" width="300" />
+<img src="docs/images/case-telegram-session-control.png" alt="Telegram session control interface" width="300" />
 
-<img src="docs/images/case-telegram-ocr.png" alt="Telegram OCR table extraction workflow" width="320" />
+</details>
 
-### Telegram session control
+## Next steps from the report
 
-The Telegram bot created a new OpenCode session and topic, reported server health and version (`1.3.15`), and displayed the active agent, model, and project path for remote supervision.
-
-<img src="docs/images/case-telegram-session-control.png" alt="Telegram session control interface" width="320" />
-
-## Key findings
-
-1. Playwright MCP beat skill-wrapped browser CLIs on pass rate, mean score, tool calls, and speed across the tested models.
-2. Default skill triggering is unreliable. Four of five models invoked skills only 50% of the time without an explicit `AGENTS.md` instruction. Adding explicit instructions lifted four models to 100% and MiniMax to 75%.
-3. Execution and verification errors drive failures more than safety violations. The detailed Gemini Flash run scored 100 on safety with 0 harmful attempts, yet 7 of 14 file tasks ended partial or failed due to formatting drift, formula integrity, or extraction errors.
-4. Model strength varies sharply by domain. Gemini Flash hit 90.0% on Playwright MCP and 50.0% on Google Workspace, yet dropped to 30.0% on `agent-browser`.
-5. Combining deterministic checks with an LLM judge separates file presence from content accuracy.
-
-## Next steps noted in the report
-
-- Add provenance checks for OCR, table extraction, and tracked-change Word edits before accepting outputs.
-- Enforce schema-validated intermediate JSON artifacts with automatic repair on validation errors.
+- Require provenance checks linking OCR, table extraction, and tracked-change Word edits to source files before accepting outputs.
+- Use schema-validated intermediate JSON artifacts with automatic repair on failure.
 - Recalculate spreadsheets after formula edits and verify sorting and total invariants.
-- Run controlled ablations comparing plans with and without evidence binding, contract normalization, verification loops, and memory retrieval.
+- Run controlled ablations toggling evidence binding, contract normalization, verification loops, and memory retrieval independently.
 
-## Repository layout
+## Repository layout and reproduction
 
 ```text
 .
-├── .agents/                 # Impeccable design and frontend skills
-├── .opencode/               # OpenCode MCP config, agents, commands, and skills
-├── apps/
-│   ├── session-api/         # Session API v1
-│   ├── session-api-v2/      # Session API v2
-│   ├── session-api-v3/      # Session API v3
-│   ├── session-relay/       # Relay server and local flow docs
-│   └── vite-react/          # React + Vite frontend
 ├── docs/
-│   ├── images/              # Architecture diagram and case-study screenshots
-│   ├── project-report-and-paper.pdf
-│   └── skills.md
+│   ├── project-report-and-paper.pdf   # Full 66-page report, ICAI paper, certificates, Turnitin
+│   ├── images/                        # Figures and screenshots extracted from the PDF
+│   └── skills.md                      # Skill architecture notes
 ├── eval/
-│   ├── eval-results/        # Saved run logs, judge outputs, and screenshots
-│   ├── src/
-│   │   ├── eval/            # Evaluation runner and scoring logic
-│   │   ├── memory/          # Progressive file-system memory prototype and QMD wrapper
-│   │   └── table/           # Table formatting helpers
-│   ├── tasks/               # Task suite JSON configs
-│   ├── visualization/       # Python chart generators, CSV tables, and PNG/PDF plots
+│   ├── eval-results/                  # Raw trajectories, judge logs, screenshots
+│   ├── src/                           # Runner, scoring, memory prototype, QMD wrapper
+│   ├── tasks/                         # Task suite configs (browsing, files, workspace)
+│   ├── visualization/                 # Python chart scripts, CSV/XLSX tables, PNG/PDF plots
 │   ├── models.json
 │   └── run-eval.ts
-├── skills/                  # Google Workspace, persona, and recipe skills
-├── mcp-memory-server.ts     # Stdio MCP server for the file-system memory prototype
-├── mem                      # Bun CLI for the file-system memory prototype
-└── memory/                  # Stored notes and March 2026 journal prototype data
+├── apps/                              # session-api v1 to v3, session-relay, vite-react
+├── skills/                            # Google Workspace, persona, and recipe skills
+├── .opencode/                         # MCP config, agents, commands, skills
+├── .agents/                           # Impeccable design and frontend skills
+├── mcp-memory-server.ts               # Stdio MCP server for file-system memory prototype
+└── mem                                # Bun CLI for file-system memory prototype
 ```
 
-## Running evaluations and charts
-
-Install root dependencies with Bun:
+Install dependencies and run a suite:
 
 ```bash
 bun install
-```
-
-Run an evaluation suite from `eval/`:
-
-```bash
 cd eval
 bun run run-eval.ts --list
 bun run run-eval.ts --config tasks/eval-config-google-workspace.json
-bun run run-eval.ts --task EVAL_001 --config tasks/eval-config-file-management-skills.json
 ```
 
-See [eval/README.md](eval/README.md) for all flags and output structure.
-
-Regenerate charts and summary tables from `eval/visualization/`:
+Regenerate charts and summary tables:
 
 ```bash
 cd eval/visualization
@@ -243,8 +205,4 @@ pip install -r requirements.txt
 python generate_visualizations.py
 ```
 
-## References in the repository
-
-- Skill architecture notes: [docs/skills.md](docs/skills.md)
-- Visualization guide: [eval/visualization/README.md](eval/visualization/README.md)
-- Full report, ICAI paper, certificates, and Turnitin report: [docs/project-report-and-paper.pdf](docs/project-report-and-paper.pdf)
+Detailed CLI options live in [eval/README.md](eval/README.md) and chart scripts in [eval/visualization/README.md](eval/visualization/README.md).
