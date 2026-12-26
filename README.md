@@ -124,20 +124,13 @@ Given a photo of a handwritten lab schedule, GPT-5.3-Codex in OpenCode ran `crea
 
 </details>
 
-## Next steps
-
-- Fix session-to-run token matching in [eval/src/eval/opencode-tokens.ts](eval/src/eval/opencode-tokens.ts) and recompute token metrics from raw trajectories.
-- Run repeated trials (`>= 3` runs per cell) to measure variance alongside Wilson intervals.
-- Bind OCR, table extraction, and tracked-change Word edits to source provenance checks before accepting outputs.
-- Recalculate spreadsheets after formula edits and test controlled ablations (with and without verification loops, contract normalization, and memory retrieval).
-
 ## Report and publication
 
 The full 66-page PDF is at [docs/project-report-and-paper.pdf](docs/project-report-and-paper.pdf):
 
 - B.E. project report, MCT's Rajiv Gandhi Institute of Technology, University of Mumbai (April 2026).
 - Conference paper presented at the International Conference on Artificial Intelligence (ICAI, pages 51 to 56): "Evaluation of Methodologies for Improving LLM Agents for General Tasks".
-- TechForge '26 participation certificates (pages 57 to 60) and Turnitin similarity report (6% overall similarity, 0 integrity flags, pages 61 to 65).
+- Turnitin similarity report (6% overall similarity, 0 integrity flags, pages 61 to 65).
 
 **Authors.** Aditya Ahire, Aniruddha Chaudhari, Raj Malave, and Soham Mahale. **Guide.** Prof. Savita Lade, Department of Computer Engineering, MCT's RGIT, Mumbai.
 
@@ -147,7 +140,7 @@ The full 66-page PDF is at [docs/project-report-and-paper.pdf](docs/project-repo
 .
 ├── docs/
 │   ├── generate_readme_charts.py      # Rebuilds all 4 SVG charts from summary.json
-│   ├── project-report-and-paper.pdf   # Full 66-page report, ICAI paper, certificates, Turnitin
+│   ├── project-report-and-paper.pdf   # Full 66-page report, ICAI paper, Turnitin
 │   ├── images/                        # SVG charts and case-study image
 │   └── skills.md                      # Skill architecture notes
 ├── eval/
