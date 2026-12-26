@@ -14,3 +14,4 @@ workbox/*
 .venv
 .opencode-router/*
 outputs/
+*.tsbuildinfo
